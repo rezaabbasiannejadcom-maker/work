@@ -223,10 +223,7 @@ function telegramText(r){
  if(r.start)a.push('🕒 ساعت حضور: '+r.start);if(r.end)a.push('🕒 ساعت خروج: '+r.end);
  a.push('');
  r.teams.forEach((t,i)=>{a.push('🚘 تیم '+toFaDigits(i+1));if(t.car)a.push('خودرو: '+t.car);if(t.plate)a.push('پلاک: '+t.plate);a.push('👥 اعضای حاضر:');t.members.forEach((n,j)=>a.push(toFaDigits(j+1)+'. '+n));a.push('تعداد افراد: '+toFaDigits(t.members.length)+' نفر','━━━━━━━━━━━━━━')});
- a.push('👥 مجموع کل افراد: '+toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))+' نفر');a.push('','《با تشکر از زحمات بزگواران》 
-─┅─┅─═ঊঈ🇮🇷ঊঈ═─
-معاونت عملیات حوزه مقاومت بسیج حوزه ١۶ شهری شرق اهواز 
-─═ঊঈ🇮🇷ঊঈ═─┅─┅─');return a.join('\n');
+ a.push('👥 مجموع کل افراد: '+toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))+' نفر');a.push('','با تشکر از زحمات بزگواران معاونت عملیات حوزه مقاومت بسیج 16 شهری شرق اهواز ');return a.join('\n');
 }
 async function copyTelegram(){
  const r=collect();if(!validate(r))return;const txt=telegramText(r);
@@ -241,19 +238,12 @@ function printReport(){
  if(!t.members.length)html+='<tr><td colspan="2">عضوی ثبت نشده است</td></tr>';
  html+=`</tbody></table><p>تعداد اعضای تیم: ${toFaDigits(t.members.length)} نفر</p></div>`});
  html+=`<div class="print-total">مجموع کل افراد: ${toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))} نفر</div><div style="text-align:center;margin-top:22px;font-size:14px;font-weight:bold">سلام و خسته نباشید</div>`;
- $('printReport').innerHTML=html;
- if(window.AndroidBridge && typeof AndroidBridge.printPdf === 'function'){ AndroidBridge.printPdf(); }
- else { window.print(); }
+ $('printReport').innerHTML=html;window.print();
 }
 function newReport(){editingId=null;$('reportDate').value=todayFa();$('startTime').value='';$('endTime').value='';$('teams').innerHTML='';teams=[];addTeam()}
 function exportBackup(){
- const json=JSON.stringify(readDB(),null,2);
- if(window.AndroidBridge && typeof AndroidBridge.saveBackup === 'function'){
-   AndroidBridge.saveBackup(json);
-   return;
- }
- const blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='Reza-Attendance-Backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const blob=new Blob([JSON.stringify(readDB(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Reza-Attendance-Backup.json';a.click();URL.revokeObjectURL(url);
 }
 function importBackup(ev){
  const file=ev.target.files[0];if(!file)return;const reader=new FileReader();
