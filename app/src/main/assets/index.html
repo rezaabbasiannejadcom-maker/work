@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14263d">
+<title>عملیات | حضور و غیاب تیمی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--navy:#14263d;--blue:#245a74;--gold:#d5a84b;--bg:#f3f6fa;--card:#fff;--muted:#718096;--line:#e4eaf0;--green:#16845b;--red:#c34444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1d2939;font-family:Vazirmatn,Tahoma,sans-serif}
+header{background:linear-gradient(120deg,#14263d,#245a74);color:white;padding:25px max(18px,calc((100% - 1050px)/2));}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#f1d58a,#c18b2d);display:grid;place-items:center;color:#14263d;font-size:26px;font-weight:900;box-shadow:0 6px 18px #0003}
+h1{font-size:23px;margin:0}.subtitle{opacity:.8;font-size:13px;margin-top:3px}
+main{max-width:1050px;margin:22px auto;padding:0 16px 50px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;font:600 13px Vazirmatn;cursor:pointer;background:var(--blue);color:white}
+button:hover{filter:brightness(1.07)}button.secondary{background:#e8eef4;color:#234158}button.danger{background:#fff0f0;color:var(--red)}button.gold{background:var(--gold);color:#17283d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:16px;box-shadow:0 5px 18px #172b4408}
+h2{font-size:17px;margin:0 0 15px;color:var(--navy)}h3{font-size:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;color:#526174;margin-bottom:6px}
+input,textarea{width:100%;border:1px solid #dce4ec;border-radius:11px;padding:11px 12px;font:14px Vazirmatn;outline:none;background:#fff;color:#1d2939}
+input:focus,textarea:focus{border-color:#5b91ad;box-shadow:0 0 0 3px #245a7414}
+.team{border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;background:#fbfcfe}
+.team-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.team-title{font-weight:800;color:var(--blue)}
+.members{min-height:110px;resize:vertical;line-height:2}
+.hint{color:var(--muted);font-size:11px;margin-top:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#f1f6fa;padding:10px 14px;border-radius:12px;font-size:13px}
+.stat b{color:var(--blue);font-size:18px;margin-left:5px}
+.archive-item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.small-actions{display:flex;gap:6px}.small-actions button{padding:7px 10px;font-size:11px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+footer{text-align:center;color:#8591a0;font-size:11px;padding:15px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:20px 16px}h1{font-size:20px}.card{padding:14px}.toolbar button{flex:1}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;font-family:Tahoma,sans-serif;color:#111}
+ header,.toolbar,.no-print,footer,#archiveCard,#formCard,.screen-only{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ #printReport{display:block!important}
+ .print-title{text-align:center;font-size:19px;font-weight:bold;margin-bottom:8px}
+ .print-meta{display:flex;justify-content:space-between;border:1px solid #777;padding:9px;margin:12px 0;font-size:12px}
+ .print-team{page-break-inside:avoid;border:1px solid #777;margin:12px 0;padding:10px}
+ .print-team h3{margin:0 0 8px;font-size:14px}
+ table{width:100%;border-collapse:collapse;font-size:12px}
+ th,td{border:1px solid #777;padding:7px;text-align:right}
+ th{background:#edf1f4!important;print-color-adjust:exact}
+ .print-total{font-weight:bold;margin-top:14px;border:1px solid #777;padding:9px}
+}
+#printReport{display:none}
+
+/* Mobile-first refinements */
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; }
+button, input, textarea { touch-action: manipulation; }
+button { min-height: 46px; }
+input, textarea { font-size: 16px; } /* prevents automatic zoom on iPhone */
+@media (max-width: 650px) {
+  header {
+    padding: calc(15px + env(safe-area-inset-top)) 14px 17px;
+  }
+  .logo { width: 48px; height: 48px; border-radius: 15px; flex: 0 0 48px; }
+  main {
+    width: 100%;
+    margin: 12px auto 0;
+    padding: 0 10px calc(28px + env(safe-area-inset-bottom));
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .toolbar button {
+    width: 100%;
+    min-height: 48px;
+    padding: 9px 7px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .card {
+    border-radius: 15px;
+    padding: 14px 12px;
+    margin-bottom: 12px;
+  }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .team { padding: 12px 10px; margin: 10px 0; }
+  .team-head { align-items: center; }
+  .team-head button { min-height: 40px; }
+  input, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 10px;
+  }
+  textarea.members { min-height: 130px; }
+  .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .actions button { width: 100%; min-height: 48px; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { text-align: center; padding: 10px 7px; }
+  .archive-item { align-items: stretch; }
+  .archive-item > div:first-child { width: 100%; }
+  .small-actions { width: 100%; }
+  .small-actions button { flex: 1; min-height: 42px; }
+}
+@media (max-width: 360px) {
+  h1 { font-size: 18px; }
+  .subtitle { font-size: 11px; }
+  .toolbar { grid-template-columns: 1fr 1fr; }
+  .toolbar button { font-size: 11px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">ر</div><div><h1>عملیات</h1><div class="subtitle">سامانه مدیریت حضور و غیاب تیمی</div></div></div>
+</header>
+<main>
+ <div class="toolbar no-print">
+  <button onclick="newReport()">＋ گزارش جدید</button>
+  <button class="secondary" onclick="saveReport()">ذخیره گزارش</button>
+  <button class="gold" onclick="printReport()">چاپ / ذخیره PDF</button>
+  <button class="secondary" onclick="copyTelegram()">کپی متن پیامرسان</button>
+  <button class="secondary" onclick="exportBackup()">دریافت پشتیبان</button>
+  <button class="secondary" onclick="document.getElementById('backupFile').click()">بازیابی پشتیبان</button>
+  <input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)">
+ </div>
+
+ <section class="card" id="formCard">
+  <h2>اطلاعات گزارش</h2>
+  <div class="grid">
+   <div><label>تاریخ</label><input id="reportDate" placeholder="مثلاً ۱۴۰۵/۰۹/۲۵"></div>
+   <div><label>ساعت حضور</label><input id="startTime" type="time"></div>
+   <div><label>ساعت خروج</label><input id="endTime" type="time"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px;flex-wrap:wrap">
+   <h2 style="margin:0">تیم‌ها و مشخصات خودرو</h2>
+   <button onclick="addTeam()">＋ افزودن تیم</button>
+  </div>
+  <div id="teams"></div>
+  <div class="stats">
+   <div class="stat"><b id="teamCount">0</b>تیم</div>
+   <div class="stat"><b id="memberCount">0</b>نفر در مجموع</div>
+  </div>
+  <div class="actions">
+   <button onclick="saveReport()">ذخیره در گوشی / مرورگر</button>
+   <button class="gold" onclick="printReport()">خروجی PDF و چاپ</button>
+   <button class="secondary" onclick="copyTelegram()">ساخت متن پیامرسان</button>
+  </div>
+ </section>
+
+ <section class="card no-print" id="archiveCard">
+  <h2>آرشیو گزارش‌های ذخیره‌شده</h2>
+  <div id="archive"><div class="empty">هنوز گزارشی ذخیره نشده است.</div></div>
+ </section>
+
+ <section id="printReport"></section>
+ <footer> · اطلاعات به‌صورت محلی در مرورگر همین دستگاه ذخیره می‌شود.</footer>
+</main>
+<script>
+const DB_KEY='reza_attendance_reports_v1';
+let teams=[], editingId=null;
+const $=id=>document.getElementById(id);
+function todayFa(){return new Intl.DateTimeFormat('fa-IR-u-nu-latn').format(new Date());}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function readDB(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'[]')}catch(e){return []}}
+function writeDB(data){try{localStorage.setItem(DB_KEY,JSON.stringify(data));return true}catch(e){alert('فضای ذخیره‌سازی مرورگر کافی نیست. لطفاً از اطلاعات پشتیبان بگیرید یا گزارش‌های قدیمی را صادر کنید.');return false}}
+function addTeam(data={}) {
+ const id=makeId(); teams.push({id,car:data.car||'',plate:data.plate||'',members:data.members||[]});
+ const box=document.createElement('div');box.className='team';box.dataset.id=id;
+ box.innerHTML=`<div class="team-head"><div class="team-title"></div><button class="danger" type="button">حذف تیم</button></div>
+ <div class="grid"><div><label>نوع و مدل خودرو</label><input class="car" placeholder="مثلاً پژو ۴۰۵"></div><div><label>شماره پلاک</label><input class="plate" placeholder="مثلاً ۱۲۳ الف ۴۵"></div><div><label>تعداد اعضای ثبت‌شده</label><input class="count" disabled value="0 نفر"></div></div>
+ <div style="margin-top:12px"><label>نام و نام خانوادگی اعضا (هر نفر در یک خط)</label><textarea class="members" rows="4" placeholder="محمد احمدی&#10;حسین رضایی&#10;رضا حسینی"></textarea><div class="hint">برای افزودن اعضای بیشتر، نام هر نفر را در یک خط جدید بنویسید.</div></div>`;
+ $('teams').appendChild(box);
+ box.querySelector('.car').value=data.car||'';box.querySelector('.plate').value=data.plate||'';
+ box.querySelector('.members').value=(data.members||[]).join('\n');
+ box.querySelector('.danger').onclick=()=>{teams=teams.filter(t=>t.id!==id);box.remove();updateCounts()};
+ box.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',updateCounts));
+ updateCounts();
+}
+function updateCounts(){
+ const boxes=[...$('teams').querySelectorAll('.team')];
+ boxes.forEach((b,i)=>{b.querySelector('.team-title').textContent='تیم '+(i+1);b.querySelector('.count').value=memberNames(b).length+' نفر'});
+ $('teamCount').textContent=boxes.length;
+ $('memberCount').textContent=boxes.reduce((s,b)=>s+memberNames(b).length,0);
+}
+function memberNames(box){return box.querySelector('.members').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function collect(){
+ const date=$('reportDate').value.trim(),start=$('startTime').value,end=$('endTime').value;
+ const all=[...$('teams').querySelectorAll('.team')].map(b=>({car:b.querySelector('.car').value.trim(),plate:b.querySelector('.plate').value.trim(),members:memberNames(b)}));
+ return {id:editingId||makeId(),date,start,end,teams:all,updatedAt:new Date().toISOString()};
+}
+function validate(r){if(!r.date){alert('لطفاً تاریخ را وارد کنید.');$('reportDate').focus();return false}if(!r.teams.length){alert('حداقل یک تیم اضافه کنید.');return false}if(!r.teams.some(t=>t.car||t.plate||t.members.length)){alert('اطلاعات تیم‌ها خالی است.');return false}return true}
+function saveReport(){
+ const r=collect();if(!validate(r))return;
+ const db=readDB(),idx=db.findIndex(x=>x.id===r.id);
+ if(idx>=0)db[idx]=r;else db.unshift(r);
+ if(writeDB(db)){editingId=r.id;renderArchive();alert('گزارش با موفقیت روی همین دستگاه ذخیره شد.')}
+}
+function loadReport(id){
+ const r=readDB().find(x=>x.id===id);if(!r)return;
+ editingId=r.id;$('reportDate').value=r.date;$('startTime').value=r.start||'';$('endTime').value=r.end||'';
+ $('teams').innerHTML='';teams=[];r.teams.forEach(t=>addTeam(t));window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteReport(id){if(!confirm('این گزارش برای همیشه از آرشیو همین مرورگر حذف شود؟'))return;writeDB(readDB().filter(x=>x.id!==id));if(editingId===id)newReport();renderArchive()}
+function renderArchive(){
+ const db=readDB(),el=$('archive');el.innerHTML='';
+ if(!db.length){el.innerHTML='<div class="empty">هنوز گزارشی ذخیره نشده است.</div>';return}
+ db.forEach(r=>{
+  const item=document.createElement('div');item.className='archive-item';
+  const info=document.createElement('div');info.innerHTML=`<b>${escapeHtml(r.date)}</b><div class="hint">${r.teams.length} تیم · ${r.teams.reduce((s,t)=>s+t.members.length,0)} نفر · حضور ${escapeHtml(r.start||'—')} · خروج ${escapeHtml(r.end||'—')}</div>`;
+  const actions=document.createElement('div');actions.className='small-actions';
+  const edit=document.createElement('button');edit.textContent='بازکردن';edit.onclick=()=>loadReport(r.id);
+  const pdf=document.createElement('button');pdf.textContent='PDF';pdf.className='secondary';pdf.onclick=()=>{loadReport(r.id);setTimeout(printReport,100)};
+  const del=document.createElement('button');del.textContent='حذف';del.className='danger';del.onclick=()=>deleteReport(r.id);
+  actions.append(edit,pdf,del);item.append(info,actions);el.appendChild(item);
+ });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toFaDigits(s){return String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
+function telegramText(r){
+ let a=['📋 گزارش حضور و غیاب','📅 تاریخ: '+r.date];
+ if(r.start)a.push('🕒 ساعت حضور: '+r.start);if(r.end)a.push('🕒 ساعت خروج: '+r.end);
+ a.push('');
+ r.teams.forEach((t,i)=>{a.push('🚘 تیم '+toFaDigits(i+1));if(t.car)a.push('خودرو: '+t.car);if(t.plate)a.push('پلاک: '+t.plate);a.push('👥 اعضای حاضر:');t.members.forEach((n,j)=>a.push(toFaDigits(j+1)+'. '+n));a.push('تعداد افراد: '+toFaDigits(t.members.length)+' نفر','━━━━━━━━━━━━━━')});
+ a.push('👥 مجموع کل افراد: '+toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))+' نفر');a.push('','سلام و خسته نباشید');return a.join('\n');
+}
+async function copyTelegram(){
+ const r=collect();if(!validate(r))return;const txt=telegramText(r);
+ try{await navigator.clipboard.writeText(txt);alert('متن گزارش کپی شد؛ در کانال تلگرام جای‌گذاری کنید.')}
+ catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('متن گزارش کپی شد؛ در تلگرام جای‌گذاری کنید.')}
+}
+function printReport(){
+ const r=collect();if(!validate(r))return;
+ let html=`<div class="print-title">گزارش حضور و غیاب – عملیات </div><div class="print-meta"><span>تاریخ: ${escapeHtml(r.date)}</span><span>ساعت حضور: ${escapeHtml(r.start||'—')}</span><span>ساعت خروج: ${escapeHtml(r.end||'—')}</span></div>`;
+ r.teams.forEach((t,i)=>{html+=`<div class="print-team"><h3>تیم ${toFaDigits(i+1)} | خودرو: ${escapeHtml(t.car||'—')} | پلاک: ${escapeHtml(t.plate||'—')}</h3><table><thead><tr><th style="width:55px">ردیف</th><th>نام و نام خانوادگی</th></tr></thead><tbody>`;
+ t.members.forEach((n,j)=>html+=`<tr><td>${toFaDigits(j+1)}</td><td>${escapeHtml(n)}</td></tr>`);
+ if(!t.members.length)html+='<tr><td colspan="2">عضوی ثبت نشده است</td></tr>';
+ html+=`</tbody></table><p>تعداد اعضای تیم: ${toFaDigits(t.members.length)} نفر</p></div>`});
+ html+=`<div class="print-total">مجموع کل افراد: ${toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))} نفر</div><div style="text-align:center;margin-top:22px;font-size:14px;font-weight:bold">سلام و خسته نباشید</div>`;
+ $('printReport').innerHTML=html;
+ if(window.AndroidBridge && typeof AndroidBridge.printPdf === 'function'){ AndroidBridge.printPdf(); }
+ else { window.print(); }
+}
+function newReport(){editingId=null;$('reportDate').value=todayFa();$('startTime').value='';$('endTime').value='';$('teams').innerHTML='';teams=[];addTeam()}
+function exportBackup(){
+ const json=JSON.stringify(readDB(),null,2);
+ if(window.AndroidBridge && typeof AndroidBridge.saveBackup === 'function'){
+   AndroidBridge.saveBackup(json);
+   return;
+ }
+ const blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Reza-Attendance-Backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importBackup(ev){
+ const file=ev.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data))throw Error();if(!confirm('اطلاعات پشتیبان با آرشیو فعلی ادغام شود؟'))return;const db=readDB(),map=new Map(db.map(x=>[x.id,x]));data.forEach(x=>{if(x&&x.id&&Array.isArray(x.teams))map.set(x.id,x)});if(writeDB([...map.values()])){renderArchive();alert('بازیابی انجام شد.')}}catch(e){alert('فایل پشتیبان معتبر نیست.')}};
+ reader.readAsText(file);ev.target.value='';
+}
+newReport();renderArchive();
+</script>
+</body></html>
