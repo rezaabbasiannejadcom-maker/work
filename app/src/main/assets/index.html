@@ -223,7 +223,10 @@ function telegramText(r){
  if(r.start)a.push('🕒 ساعت حضور: '+r.start);if(r.end)a.push('🕒 ساعت خروج: '+r.end);
  a.push('');
  r.teams.forEach((t,i)=>{a.push('🚘 تیم '+toFaDigits(i+1));if(t.car)a.push('خودرو: '+t.car);if(t.plate)a.push('پلاک: '+t.plate);a.push('👥 اعضای حاضر:');t.members.forEach((n,j)=>a.push(toFaDigits(j+1)+'. '+n));a.push('تعداد افراد: '+toFaDigits(t.members.length)+' نفر','━━━━━━━━━━━━━━')});
- a.push('👥 مجموع کل افراد: '+toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))+' نفر');a.push('','سلام و خسته نباشید');return a.join('\n');
+ a.push('👥 مجموع کل افراد: '+toFaDigits(r.teams.reduce((s,t)=>s+t.members.length,0))+' نفر');a.push('','《با تشکر از زحمات بزگواران》 
+─┅─┅─═ঊঈ🇮🇷ঊঈ═─
+معاونت عملیات حوزه مقاومت بسیج حوزه ١۶ شهری شرق اهواز 
+─═ঊঈ🇮🇷ঊঈ═─┅─┅─');return a.join('\n');
 }
 async function copyTelegram(){
  const r=collect();if(!validate(r))return;const txt=telegramText(r);
